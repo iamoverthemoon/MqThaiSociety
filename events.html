@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Events & Calendar · MQ Thai Society</title>
+<meta name="description" content="All MQ Thai Society events plus Macquarie University academic dates — in one calendar." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-brand">
+      <span class="logo"><img src="images/logo.png" alt="MQ Thai logo" /></span>
+      <span class="brand-text">MQ Thai Society<small>Macquarie University</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html" data-nav="index.html">Home</a>
+      <a href="about.html" data-nav="about.html">About</a>
+      <a href="events.html" data-nav="events.html">Events</a>
+      <a href="membership.html" data-nav="membership.html">Membership</a>
+      <a href="gallery.html" data-nav="gallery.html">Gallery</a>
+      <a href="sponsors.html" data-nav="sponsors.html">Sponsors</a>
+      <a href="tsa.html" data-nav="tsa.html">TSA Network</a>
+      <a href="contact.html" data-nav="contact.html">Contact</a>
+      <a href="membership.html" class="nav-cta">Join Now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Events & calendar</span>
+    <h1 class="mt-1">What's on, week by week.</h1>
+    <p>Society events, Macquarie academic dates and Thai cultural holidays — all in one place. Filter by category, switch to agenda view, or add any event straight to your Google Calendar.</p>
+  </div>
+</section>
+
+<section style="padding-top:36px">
+  <div class="container">
+
+    <!-- Next uni date banner -->
+    <div class="upcoming-banner" id="next-uni-banner" role="button" tabindex="0">
+      <div><h4>Loading next uni date…</h4><p></p></div>
+    </div>
+
+    <!-- This week strip -->
+    <h3 style="margin-bottom:14px; font-size:1.1rem">Upcoming this week</h3>
+    <div class="week-strip" id="week-strip"></div>
+
+    <!-- Calendar shell -->
+    <div class="calendar-shell">
+      <aside class="cal-sidebar" aria-label="Filters">
+        <h4>Filter by category</h4>
+        <div class="cal-filters">
+          <label class="cal-filter" data-cat="society">
+            <input type="checkbox" data-cat="society" checked>
+            <span>Society events</span>
+          </label>
+          <label class="cal-filter" data-cat="academic">
+            <input type="checkbox" data-cat="academic" checked>
+            <span>University dates</span>
+          </label>
+          <label class="cal-filter" data-cat="cultural">
+            <input type="checkbox" data-cat="cultural" checked>
+            <span>Cultural celebrations</span>
+          </label>
+          <label class="cal-filter" data-cat="internal">
+            <input type="checkbox" data-cat="internal" checked>
+            <span>Members / sponsors</span>
+          </label>
+        </div>
+
+        <h4 style="margin-top:18px">Quick jump</h4>
+        <div style="display:grid; gap:8px">
+          <button class="btn btn-secondary" id="cal-today" style="justify-content:flex-start; padding:10px 14px">Today</button>
+          <a href="https://calendar.google.com/calendar/render?cid=webcal://placeholder/mqthai.ics" target="_blank" rel="noopener" class="btn btn-secondary" style="justify-content:flex-start; padding:10px 14px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>
+            Subscribe (Google)
+          </a>
+        </div>
+
+        <div style="margin-top:22px; padding:14px; background:var(--bg); border-radius:10px; border:1px solid var(--line); font-size:0.85rem; color:var(--muted)">
+          <strong style="color:var(--ink-soft); display:block; margin-bottom:4px">Note for committee</strong>
+          Events are kept in <code style="font-size:0.8rem; background:var(--bg-alt); padding:1px 5px; border-radius:4px">assets/calendar.js</code>. Add, edit or remove entries in the <code style="font-size:0.8rem; background:var(--bg-alt); padding:1px 5px; border-radius:4px">EVENTS</code> array — the calendar updates automatically.
+        </div>
+      </aside>
+
+      <div>
+        <div class="cal-toolbar">
+          <div class="cal-nav">
+            <button id="cal-prev" aria-label="Previous month">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div class="cal-title" id="cal-title">Month</div>
+            <button id="cal-next" aria-label="Next month">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <div class="view-toggle">
+            <button data-view="month" class="active">Month</button>
+            <button data-view="agenda">Agenda</button>
+          </div>
+        </div>
+
+        <div id="month-view">
+          <div class="cal-grid">
+            <div class="cal-head">
+              <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+            <div class="cal-body" id="cal-body"></div>
+          </div>
+        </div>
+
+        <div id="agenda-view" style="display:none">
+          <div class="agenda-list" id="agenda-list"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Event categories legend -->
+<section style="padding-top:40px">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow blue">What gets added?</span>
+      <h2>The calendar covers four kinds of dates.</h2>
+    </div>
+    <div class="grid grid-4">
+      <div class="card">
+        <span class="badge badge-red">Society events</span>
+        <h3 class="mt-1">Our events</h3>
+        <p>Welcome Night, Thai Thursday, Cultural Festival, collaboration events with other unis.</p>
+      </div>
+      <div class="card">
+        <span class="badge badge-blue">University dates</span>
+        <h3 class="mt-1">Macquarie academic</h3>
+        <p>Session start, census dates, mid-session recess, classes resume/end, and exam periods.</p>
+      </div>
+      <div class="card">
+        <span class="badge badge-gold">Cultural</span>
+        <h3 class="mt-1">Thai celebrations</h3>
+        <p>Songkran, Loy Krathong, Chakri Day and other Thai cultural holidays worth knowing.</p>
+      </div>
+      <div class="card">
+        <span class="badge">Member / sponsor</span>
+        <h3 class="mt-1">Perks & specials</h3>
+        <p>Restaurant discount weeks, sponsor promotions, and internal committee-only dates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modal -->
+<div class="modal-backdrop" id="event-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal" id="modal-content" style="position:relative"></div>
+</div>
+
+</main>
+
+<div class="tri-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="logo"><img src="images/logo.png" alt="MQ Thai logo" /></span>MQ Thai Society</div>
+        <p style="color:#C4C6D6; font-size:0.92rem">A cultural home for Thai students at Macquarie University.</p>
+        <div class="social-row">
+          <a href="https://instagram.com/mqthaisociety" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="mailto:mqthaistudent@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Explore</h4><ul class="footer-list"><li><a href="about.html">About us</a></li><li><a href="events.html">Events & calendar</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="tsa.html">TSA network</a></li></ul></div>
+      <div><h4>Get involved</h4><ul class="footer-list"><li><a href="membership.html">Become a member</a></li><li><a href="sponsors.html">Sponsor us</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Contact</h4><ul class="footer-list"><li>Macquarie University, NSW 2109</li><li><a href="mailto:mqthaistudent@gmail.com">mqthaistudent@gmail.com</a></li><li>@mqthaisociety on Instagram</li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MQ Thai Society · Student-run, student-made.</span>
+      <span>Endorsed by the Royal Thai Consulate-General, Sydney</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/main.js"></script>
+<script src="assets/calendar.js"></script>
+</body>
+</html>

@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TSA Network · MQ Thai Society</title>
+  <meta name="description"
+    content="The Thai Students Association (TSA) NSW network connects Thai societies across Macquarie, UNSW, University of Sydney, and UTS — endorsed by the Royal Thai Consulate-General, Sydney." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Thai:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <style>
+    /* ===== TSA-specific styles ===== */
+    .tsa-hero-stats {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-top: 36px;
+    }
+
+    .tsa-hero-stats .stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--thai-red);
+      line-height: 1;
+    }
+
+    .tsa-hero-stats .stat span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .tsa-hero-stats .stat small {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Endorsed badge */
+    .consulate-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 12%, var(--bg)), var(--bg));
+      border: 1px solid color-mix(in srgb, var(--gold) 40%, var(--line));
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .consulate-badge .seal {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--thai-red), var(--gold));
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: #fff;
+      font-size: 1.1rem;
+    }
+
+    .consulate-badge span {
+      color: #8E6E1F;
+      font-weight: 700;
+    }
+
+    /* Network diagram */
+    .network-section {
+      background: var(--bg-alt);
+    }
+
+    .network-diagram {
+      position: relative;
+      display: grid;
+      grid-template-rows: auto auto auto auto;
+      gap: 0;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* Tier rows */
+    .net-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .net-row.tier-1 {
+      z-index: 3;
+    }
+
+    .net-row.tier-2 {
+      z-index: 2;
+      padding: 24px 0 0;
+    }
+
+    .net-row.tier-3 {
+      z-index: 2;
+      padding: 8px 0 0;
+    }
+
+    .net-row.tier-partner {
+      z-index: 1;
+      padding: 20px 0 0;
+    }
+
+    /* Connector lines drawn via pseudo/SVG */
+    .net-connector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      position: relative;
+    }
+
+    .net-connector::after {
+      content: '';
+      display: block;
+      width: 2px;
+      height: 28px;
+      background: linear-gradient(to bottom, var(--thai-red), var(--thai-blue));
+      margin: 0 auto;
+    }
+
+    .net-connector-partner {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 24px;
+      background: repeating-linear-gradient(to bottom, var(--gold) 0px, var(--gold) 5px, transparent 5px, transparent 9px);
+    }
+
+    /* Uni nodes */
+    .net-node {
+      background: var(--bg);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 22px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      min-width: 140px;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--t), box-shadow var(--t), border-color var(--t);
+      position: relative;
+    }
+
+    .net-node:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .net-node .uni-abbr {
+      font-size: 1.1rem;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .net-node .uni-full {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+      display: block;
+      margin-top: 3px;
+      letter-spacing: 0;
+    }
+
+    .net-node.highlight {
+      border-color: var(--thai-red);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--thai-red) 5%, var(--bg)), var(--bg));
+    }
+
+    .net-node.highlight .uni-abbr {
+      color: var(--thai-red);
+    }
+
+    .net-node.tsa-hub {
+      background: linear-gradient(135deg, var(--thai-red), var(--thai-blue));
+      border-color: transparent;
+      color: #fff;
+      min-width: 200px;
+      box-shadow: 0 8px 24px rgba(165, 25, 49, 0.25);
+    }
+
+    .net-node.tsa-hub .uni-abbr {
+      color: #fff;
+      font-size: 1.3rem;
+    }
+
+    .net-node.tsa-hub .uni-full {
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .net-node.consulate {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 10%, var(--bg)), var(--bg));
+      min-width: 260px;
+    }
+
+    .net-node.consulate .uni-abbr {
+      color: #8E6E1F;
+      font-size: 0.9rem;
+    }
+
+    .net-node.consulate .seal-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--thai-red), var(--gold));
+      display: grid;
+      place-items: center;
+      margin: 0 auto 10px;
+      font-size: 1.3rem;
+    }
+
+    .net-node.partner {
+      border-style: dashed;
+      border-color: color-mix(in srgb, var(--gold) 50%, var(--line));
+      background: color-mix(in srgb, var(--gold) 4%, var(--bg));
+      opacity: 0.85;
+    }
+
+    .net-node.partner .uni-abbr {
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+    }
+
+    .net-node.partner::before {
+      content: 'Non-member';
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg);
+      border: 1px solid color-mix(in srgb, var(--gold) 40%, var(--line));
+      color: #8E6E1F;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-family: var(--font-sans);
+    }
+
+    /* Horizontal branches under TSA hub */
+    .net-branches {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    /* The horizontal line connecting all branch nodes */
+    .net-branches::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 140px);
+      height: 2px;
+      background: linear-gradient(90deg, var(--thai-red), var(--thai-blue));
+    }
+
+    .net-branch-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      position: relative;
+    }
+
+    .net-branch-item::before {
+      content: '';
+      display: block;
+      width: 2px;
+      height: 24px;
+      background: linear-gradient(to bottom, var(--thai-red), var(--thai-blue));
+    }
+
+    /* MQ sub-branch */
+    .net-mq-branch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .net-mq-branch::before {
+      content: '';
+      display: block;
+      width: 2px;
+      height: 20px;
+      background: linear-gradient(to bottom, var(--thai-blue), var(--thai-red));
+    }
+
+    /* Partner group */
+    .net-partner-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 16px;
+      position: relative;
+    }
+
+    .net-partner-group::before {
+      content: 'Non-member Partnership (2025)';
+      position: absolute;
+      top: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: color-mix(in srgb, var(--gold) 12%, var(--bg));
+      border: 1px solid color-mix(in srgb, var(--gold) 40%, var(--line));
+      color: #8E6E1F;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 3px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-family: var(--font-sans);
+    }
+
+    .net-partner-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .net-partner-item::before {
+      content: '';
+      display: block;
+      width: 1.5px;
+      height: 22px;
+      background: repeating-linear-gradient(to bottom, var(--gold) 0px, var(--gold) 4px, transparent 4px, transparent 8px);
+    }
+
+    /* Year badge */
+    .year-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--thai-blue);
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 12px rgba(45, 42, 74, 0.25);
+    }
+
+    /* Member uni cards */
+    .uni-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      text-align: center;
+      transition: transform var(--t), box-shadow var(--t), border-color var(--t);
+    }
+
+    .uni-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .uni-card.mq {
+      border-color: color-mix(in srgb, var(--thai-red) 30%, var(--line));
+    }
+
+    .uni-card.mq:hover {
+      border-color: var(--thai-red);
+    }
+
+    .uni-logo-placeholder {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 16px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .uni-logo-placeholder.red {
+      background: linear-gradient(135deg, var(--thai-red), var(--thai-red-soft));
+      color: #fff;
+    }
+
+    .uni-logo-placeholder.yellow {
+      background: linear-gradient(135deg, #FFD700, #FFA500);
+      color: #fff;
+    }
+
+    .uni-logo-placeholder.dark {
+      background: linear-gradient(135deg, #1a1a2e, #2D2A4A);
+      color: #fff;
+    }
+
+    .uni-logo-placeholder.blue {
+      background: linear-gradient(135deg, #0057A8, #003D7A);
+      color: #fff;
+    }
+
+    .uni-logo-placeholder.orange {
+      background: linear-gradient(135deg, #E25E2A, #C04A1E);
+      color: #fff;
+    }
+
+    .uni-logo-placeholder.purple {
+      background: linear-gradient(135deg, #5E2D91, #4A1F73);
+      color: #fff;
+    }
+
+    .uni-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .uni-card .uni-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: color-mix(in srgb, var(--thai-red) 10%, transparent);
+      color: var(--thai-red);
+      margin-bottom: 10px;
+    }
+
+    .uni-card .uni-tag.partner-tag {
+      background: color-mix(in srgb, var(--gold) 15%, transparent);
+      color: #8E6E1F;
+    }
+
+    .uni-card p {
+      font-size: 0.9rem;
+    }
+
+    /* Stats banner */
+    .stats-banner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .stats-banner-item {
+      padding: 36px 24px;
+      text-align: center;
+      background: var(--thai-blue);
+      color: #fff;
+    }
+
+    .stats-banner-item:nth-child(2) {
+      background: var(--thai-red);
+    }
+
+    .stats-banner-item:nth-child(3) {
+      background: var(--thai-blue-soft);
+    }
+
+    .stats-banner-item strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .stats-banner-item span {
+      font-size: 0.88rem;
+      opacity: 0.85;
+      margin-top: 6px;
+      display: block;
+    }
+
+    .stats-banner-item small {
+      font-size: 0.72rem;
+      opacity: 0.65;
+      display: block;
+      margin-top: 3px;
+    }
+
+    @media (max-width: 600px) {
+      .stats-banner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* MQ spotlight box */
+    .mq-spotlight {
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--thai-red), var(--thai-blue));
+      color: #fff;
+      padding: 40px 36px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (max-width: 700px) {
+      .mq-spotlight {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .mq-spotlight h2 {
+      color: #fff;
+    }
+
+    .mq-spotlight p {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .mq-spotlight .spotlight-stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .mq-spotlight .spotlight-stat span {
+      font-size: 0.88rem;
+      opacity: 0.8;
+    }
+
+    .mq-spotlight .spotlight-stat small {
+      font-size: 0.7rem;
+      opacity: 0.6;
+      display: block;
+      margin-top: 3px;
+    }
+
+    @media (max-width: 700px) {
+      .mq-spotlight .spotlight-stat {
+        margin-top: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== NAV ===== -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-brand">
+        <span class="logo"><img src="images/logo.png" alt="MQ Thai logo" /></span>
+        <span class="brand-text">MQ Thai Society<small>Macquarie University</small></span>
+      </a>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html" data-nav="index.html">Home</a>
+        <a href="about.html" data-nav="about.html">About</a>
+        <a href="events.html" data-nav="events.html">Events</a>
+        <a href="membership.html" data-nav="membership.html">Membership</a>
+        <a href="gallery.html" data-nav="gallery.html">Gallery</a>
+        <a href="sponsors.html" data-nav="sponsors.html">Sponsors</a>
+        <a href="tsa.html" data-nav="tsa.html">TSA Network</a>
+        <a href="contact.html" data-nav="contact.html">Contact</a>
+        <a href="membership.html" class="nav-cta">Join Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== PAGE HERO ===== -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="consulate-badge" style="margin-bottom:20px">
+          <span class="seal" aria-hidden="true">🏛️</span>
+          Endorsed and supported by the <span>Royal Thai Consulate-General, Sydney</span>
+        </div>
+        <span class="eyebrow">TSA Network</span>
+        <h1 class="mt-1">Bringing <span style="color:var(--thai-red)">Thai students</span> together</h1>
+        <p>
+          The Thai Students Association NSW (TSA NSW) unites Thai societies across four Sydney universities,
+          connecting over 350 active members in 2025 — and growing through non-member partnerships nationwide.
+        </p>
+        <div class="tsa-hero-stats">
+          <div class="stat">
+            <strong>105+</strong>
+            <span>Active members</span>
+            <small>MQ Thai, S1/2025</small>
+          </div>
+          <div class="stat" style="border-left:2px solid var(--line); padding-left:40px">
+            <strong>350+</strong>
+            <span>Active members</span>
+            <small>TSA NSW, S1/2025</small>
+          </div>
+          <div class="stat" style="border-left:2px solid var(--line); padding-left:40px">
+            <strong>4</strong>
+            <span>NSW universities</span>
+            <small>TSA member societies</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== NETWORK DIAGRAM ===== -->
+    <section class="network-section">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow">Structure</span>
+          <h2>The TSA Network</h2>
+          <p>
+            TSA NSW sits under the endorsement of the Royal Thai Consulate-General, Sydney,
+            and connects member Thai societies across NSW — plus non-member partner societies in other states.
+          </p>
+        </div>
+
+        <div class="network-diagram">
+
+          <!-- Tier 0: Consulate -->
+          <div class="net-row tier-1">
+            <div class="net-connector">
+              <div class="net-node consulate">
+                <div class="seal-icon" aria-hidden="true">🏛️</div>
+                <div class="uni-abbr">Royal Thai Consulate-General</div>
+                <div class="uni-full">Sydney — Endorsing &amp; Supporting Body</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Year badge between tiers -->
+          <div class="net-row" style="padding:20px 0 0; gap:20px">
+            <div style="display:flex; flex-direction:column; align-items:center; gap:0">
+              <div
+                style="width:2px; height:18px; background:linear-gradient(to bottom, var(--thai-red), var(--thai-blue)); display:block;">
+              </div>
+              <span class="year-badge">2025</span>
+              <div
+                style="width:2px; height:18px; background:linear-gradient(to bottom, var(--thai-blue), var(--thai-red)); display:block;">
+              </div>
+            </div>
+            <!-- Non-member partner dashed line to the right -->
+            <div
+              style="position:absolute; right:0; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; align-items:center; gap:6px; pointer-events:none; opacity:0.85">
+            </div>
+          </div>
+
+          <!-- Tier 1: TSA NSW hub -->
+          <div class="net-row tier-2">
+            <div class="net-connector">
+              <div class="net-node tsa-hub">
+                <div class="uni-abbr">TSA NSW</div>
+                <div class="uni-full">Thai Students Association, New South Wales</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Branches: 4 member unis -->
+          <div class="net-row tier-3" style="padding: 0">
+            <div class="net-branches" style="gap:16px; padding-top:0; width:100%; max-width:700px">
+
+              <div class="net-branch-item">
+                <div class="net-node highlight" style="min-width:150px">
+                  <div class="uni-abbr">Macquarie</div>
+                  <div class="uni-full">Macquarie University</div>
+                </div>
+                <!-- MQ Thai sub-node -->
+                <div class="net-mq-branch" style="margin-top:0">
+                  <div class="net-node highlight" style="min-width:150px; margin-top:0; border-style:dashed">
+                    <div
+                      style="font-size:0.7rem; font-weight:600; color:var(--thai-red); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:4px">
+                      Member Society</div>
+                    <div class="uni-abbr" style="font-size:0.95rem">MQ Thai Society</div>
+                    <div class="uni-full">Macquarie University Thai Society</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="net-branch-item">
+                <div class="net-node" style="min-width:120px">
+                  <div class="uni-abbr">UNSW</div>
+                  <div class="uni-full">Univ. of New South Wales</div>
+                </div>
+              </div>
+
+              <div class="net-branch-item">
+                <div class="net-node" style="min-width:140px">
+                  <div class="uni-abbr">USyd</div>
+                  <div class="uni-full">University of Sydney</div>
+                </div>
+              </div>
+
+              <div class="net-branch-item">
+                <div class="net-node" style="min-width:110px">
+                  <div class="uni-abbr">UTS</div>
+                  <div class="uni-full">Univ. of Technology Sydney</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Non-member partners below diagram -->
+        <div style="margin-top:48px">
+          <div style="display:flex; align-items:center; gap:12px; justify-content:center; margin-bottom:20px">
+            <div
+              style="height:1px; flex:1; max-width:160px; background:repeating-linear-gradient(90deg, var(--gold) 0px, var(--gold) 8px, transparent 8px, transparent 14px);">
+            </div>
+            <span
+              style="font-size:0.78rem; font-weight:700; letter-spacing:0.06em; color:#8E6E1F; background:color-mix(in srgb, var(--gold) 12%, var(--bg)); border:1px solid color-mix(in srgb, var(--gold) 40%, var(--line)); padding:4px 14px; border-radius:999px; white-space:nowrap">Non-member
+              Partnership (2025)</span>
+            <div
+              style="height:1px; flex:1; max-width:160px; background:repeating-linear-gradient(90deg, var(--gold) 0px, var(--gold) 8px, transparent 8px, transparent 14px);">
+            </div>
+          </div>
+          <div class="grid grid-2" style="max-width:480px; margin:0 auto; gap:14px">
+            <div class="net-node partner" style="text-align:center; min-width:unset">
+              <div class="uni-abbr">University of Melbourne</div>
+              <div class="uni-full">Victoria</div>
+            </div>
+            <div class="net-node partner" style="text-align:center; min-width:unset">
+              <div class="uni-abbr">University of Queensland</div>
+              <div class="uni-full">Queensland</div>
+            </div>
+          </div>
+          <p class="center" style="margin-top:12px; font-size:0.82rem; color:var(--muted)">
+            Inter-state partnerships that connect but sit outside the TSA NSW formal structure.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ===== STATS BANNER ===== -->
+    <section style="padding:60px 0">
+      <div class="container">
+        <div class="stats-banner">
+          <div class="stats-banner-item">
+            <strong>105+</strong>
+            <span>Active Members</span>
+            <small>MQ Thai Society, S1/2025</small>
+          </div>
+          <div class="stats-banner-item">
+            <strong>350+</strong>
+            <span>Active Members</span>
+            <small>TSA NSW, S1/2025</small>
+          </div>
+          <div class="stats-banner-item">
+            <strong>4 + 2</strong>
+            <span>Member + Partner Unis</span>
+            <small>Across NSW and beyond</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== MEMBER UNIVERSITIES ===== -->
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Member societies</span>
+          <h2>TSA NSW Member Universities</h2>
+          <p>Four universities across Sydney form the core of the TSA NSW network, each running an active Thai student
+            society.</p>
+        </div>
+        <div class="grid grid-4" style="margin-bottom:48px">
+
+          <div class="uni-card mq">
+            <div class="uni-logo-placeholder red">MQ</div>
+            <span class="uni-tag">You are here</span>
+            <h3>Macquarie University</h3>
+            <p>Home of the MQ Thai Society — 105+ members and one of the most active Thai societies in the TSA NSW
+              network.</p>
+          </div>
+
+          <div class="uni-card">
+            <div class="uni-logo-placeholder yellow">UNSW</div>
+            <span class="uni-tag"
+              style="background:color-mix(in srgb,var(--thai-blue) 10%,transparent);color:var(--thai-blue)">TSA
+              Member</span>
+            <h3>UNSW Sydney</h3>
+            <p>The University of New South Wales Thai Society — one of the founding members of the TSA NSW network.</p>
+          </div>
+
+          <div class="uni-card">
+            <div class="uni-logo-placeholder dark">USyd</div>
+            <span class="uni-tag"
+              style="background:color-mix(in srgb,var(--thai-blue) 10%,transparent);color:var(--thai-blue)">TSA
+              Member</span>
+            <h3>University of Sydney</h3>
+            <p>The University of Sydney Thai Society, bringing together Thai students at Australia's oldest university.
+            </p>
+          </div>
+
+          <div class="uni-card">
+            <div class="uni-logo-placeholder blue">UTS</div>
+            <span class="uni-tag"
+              style="background:color-mix(in srgb,var(--thai-blue) 10%,transparent);color:var(--thai-blue)">TSA
+              Member</span>
+            <h3>UTS</h3>
+            <p>The University of Technology Sydney Thai Society, connecting Thai students in the heart of the city.</p>
+          </div>
+
+        </div>
+
+        <!-- Non-member partners -->
+        <div class="section-header">
+          <span class="eyebrow blue">Non-member partners</span>
+          <h2>Interstate Partnerships</h2>
+          <p>Beyond NSW, TSA maintains non-member partnerships with Thai societies at leading universities interstate.
+          </p>
+        </div>
+        <div class="grid grid-2" style="max-width:560px">
+
+          <div class="uni-card">
+            <div class="uni-logo-placeholder orange">UoM</div>
+            <span class="uni-tag partner-tag">Non-member Partner</span>
+            <h3>Univ. of Melbourne</h3>
+            <p>Thai society at the University of Melbourne — our interstate partner in Victoria.</p>
+          </div>
+
+          <div class="uni-card">
+            <div class="uni-logo-placeholder purple">UQ</div>
+            <span class="uni-tag partner-tag">Non-member Partner</span>
+            <h3>Univ. of Queensland</h3>
+            <p>Thai society at UQ, Australia — our interstate partner in Queensland.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== MQ THAI SPOTLIGHT ===== -->
+    <section style="background:var(--bg-alt)">
+      <div class="container">
+        <div class="mq-spotlight">
+          <div>
+            <span
+              style="display:inline-block; background:rgba(255,255,255,0.15); color:#fff; font-size:0.78rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; padding:4px 12px; border-radius:999px; margin-bottom:16px">Our
+              society</span>
+            <h2>MQ Thai Society within the network</h2>
+            <p>
+              As a founding TSA NSW member, Macquarie University Thai Society plays a key role in the network —
+              hosting joint events, sharing resources, and representing MQ students across inter-university
+              collaborations.
+            </p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:20px">
+              <a href="about.html" class="btn"
+                style="background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.3)">About MQ
+                Thai</a>
+              <a href="membership.html" class="btn" style="background:#fff;color:var(--thai-red);font-weight:700">Join
+                MQ Thai</a>
+            </div>
+          </div>
+          <div class="spotlight-stat" style="text-align:center; flex-shrink:0">
+            <strong>105+</strong>
+            <span>Active members</span>
+            <small>S1/2025</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== CONSULATE ENDORSEMENT ===== -->
+    <section>
+      <div class="container-narrow">
+        <div style="text-align:center; padding: 0 20px">
+          <div
+            style="width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg, var(--thai-red), var(--gold)); display:grid; place-items: center; margin: 0 auto 20px; font-size:2rem; box-shadow: 0 8px 24px rgba(165,25,49,0.25);">
+            🏛️</div>
+          <span class="eyebrow" style="margin-bottom:16px">Official endorsement</span>
+          <h2 class="mt-1">Endorsed by the Royal Thai Consulate-General, Sydney</h2>
+          <p style="max-width:56ch; margin:0 auto 28px">
+            The TSA NSW network — and by extension MQ Thai Society — carries the official endorsement
+            and support of the Royal Thai Consulate-General in Sydney. This recognition reflects our
+            commitment to preserving Thai culture and supporting Thai students studying in Australia.
+          </p>
+          <div class="consulate-badge" style="justify-content:center; display:inline-flex">
+            <span class="seal" aria-hidden="true">🏛️</span>
+            Endorsed and supported by the <span>Royal Thai Consulate-General, Sydney</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== CTA ===== -->
+    <section style="background:linear-gradient(135deg,var(--thai-red),var(--thai-blue));color:#fff">
+      <div class="container center">
+        <h2 style="color:#fff">Be part of something bigger.</h2>
+        <p style="color:rgba(255,255,255,0.82); max-width:54ch; margin:0 auto 24px">
+          Join MQ Thai Society and you're not just joining a campus club — you're joining a 350+ strong network
+          of Thai students across NSW and Australia.
+        </p>
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap">
+          <a href="membership.html" class="btn"
+            style="background:#fff;color:var(--thai-red);font-weight:700;border:0">Join MQ Thai Society</a>
+          <a href="contact.html" class="btn"
+            style="background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.3)">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <div class="tri-ribbon" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <span class="logo"><img src="images/logo.png" alt="MQ Thai logo" /></span>
+            MQ Thai Society
+          </div>
+          <p style="color:#C4C6D6; font-size:0.92rem">
+            The Macquarie University Thai Society — a cultural home for Thai students and friends of Thai culture in
+            Sydney.
+            Part of the TSA NSW network.
+          </p>
+          <div class="social-row">
+            <a href="https://instagram.com/mqthaisociety" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+            <a href="mailto:mqthaistudent@gmail.com" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg>
+            </a>
+            <a href="https://facebook.com/mqthaisociety" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M13 22v-8h3l.5-4H13V7.5c0-1.1.3-1.9 2-1.9h2V2.1c-.3 0-1.5-.1-2.8-.1C11.3 2 9 4 9 7v3H6v4h3v8h4z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul class="footer-list">
+            <li><a href="about.html">About us</a></li>
+            <li><a href="events.html">Events &amp; calendar</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="tsa.html">TSA network</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Get involved</h4>
+          <ul class="footer-list">
+            <li><a href="membership.html">Become a member</a></li>
+            <li><a href="sponsors.html">Sponsor us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-list">
+            <li>Macquarie University, NSW 2109</li>
+            <li><a href="mailto:mqthaistudent@gmail.com">mqthaistudent@gmail.com</a></li>
+            <li>@mqthaisociety on Instagram</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 MQ Thai Society · Student-run, student-made.</span>
+        <span>Endorsed by the Royal Thai Consulate-General, Sydney</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/main.js"></script>
+</body>
+
+</html>

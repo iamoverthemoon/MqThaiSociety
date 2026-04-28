@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contact · MQ Thai Society</title>
+<meta name="description" content="Get in touch with MQ Thai Society — questions, collaborations, sponsorship, or just to say hi." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-brand">
+      <span class="logo"><img src="images/logo.png" alt="MQ Thai logo" /></span>
+      <span class="brand-text">MQ Thai Society<small>Macquarie University</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html" data-nav="index.html">Home</a>
+      <a href="about.html" data-nav="about.html">About</a>
+      <a href="events.html" data-nav="events.html">Events</a>
+      <a href="membership.html" data-nav="membership.html">Membership</a>
+      <a href="gallery.html" data-nav="gallery.html">Gallery</a>
+      <a href="sponsors.html" data-nav="sponsors.html">Sponsors</a>
+      <a href="tsa.html" data-nav="tsa.html">TSA Network</a>
+      <a href="contact.html" data-nav="contact.html">Contact</a>
+      <a href="membership.html" class="nav-cta">Join Now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Contact</span>
+    <h1 class="mt-1">Say hi — we reply fast.</h1>
+    <p>Got a question, want to collab, or just want to come to your first Thai Thursday? Drop us a message.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="grid" style="grid-template-columns: 1.1fr 1fr; gap:48px; align-items:start">
+
+      <!-- Form -->
+      <div class="card" style="padding:32px">
+        <h3 style="margin-bottom:8px">Send us a message</h3>
+        <p style="font-size:0.92rem">We usually reply within 2–3 days. For event RSVPs, DM Instagram — it's faster.</p>
+
+        <form id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" required placeholder="Your name" />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="you@students.mq.edu.au" />
+          </div>
+          <div class="field">
+            <label for="topic">What's this about?</label>
+            <select id="topic" name="topic">
+              <option>General question</option>
+              <option>Membership</option>
+              <option>Event / RSVP</option>
+              <option>Sponsorship</option>
+              <option>Collaboration with another society</option>
+              <option>Media / press</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required placeholder="Tell us what's on your mind…"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <p data-status style="margin-top:14px; font-size:0.9rem; color:var(--muted)"></p>
+        </form>
+      </div>
+
+      <!-- Details -->
+      <div>
+        <div style="display:grid; gap:20px">
+
+          <div class="card">
+            <div style="display:flex; gap:14px; align-items:flex-start">
+              <div style="flex:0 0 44px; width:44px; height:44px; border-radius:12px; background:color-mix(in srgb, var(--thai-red) 12%, transparent); color:var(--thai-red); display:grid; place-items:center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              </div>
+              <div>
+                <h4 style="margin:0 0 4px; font-family:var(--font-display)">Email</h4>
+                <a href="mailto:mqthaistudent@gmail.com" style="color:var(--thai-red); font-weight:600">mqthaistudent@gmail.com</a>
+                <p style="font-size:0.88rem; margin-top:6px; margin-bottom:0">Best for sponsorship, formal enquiries, and media.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; gap:14px; align-items:flex-start">
+              <div style="flex:0 0 44px; width:44px; height:44px; border-radius:12px; background:color-mix(in srgb, var(--thai-blue) 12%, transparent); color:var(--thai-blue); display:grid; place-items:center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </div>
+              <div>
+                <h4 style="margin:0 0 4px; font-family:var(--font-display)">Instagram</h4>
+                <a href="https://instagram.com/mqthaisociety" target="_blank" rel="noopener" style="color:var(--thai-red); font-weight:600">@mqthaisociety</a>
+                <p style="font-size:0.88rem; margin-top:6px; margin-bottom:0">Fastest for event questions, RSVPs, and member chatter.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; gap:14px; align-items:flex-start">
+              <div style="flex:0 0 44px; width:44px; height:44px; border-radius:12px; background:color-mix(in srgb, var(--thai-blue) 12%, transparent); color:var(--thai-blue); display:grid; place-items:center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+              </div>
+              <div>
+                <h4 style="margin:0 0 4px; font-family:var(--font-display)">Facebook</h4>
+                <a href="https://www.facebook.com/mqthaisoc" target="_blank" rel="noopener" style="color:var(--thai-red); font-weight:600">Mqthai - Macquarie University Thai Society </a>
+                <p style="font-size:0.88rem; margin-top:6px; margin-bottom:0">Fastest for event questions, RSVPs, and member chatter.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="tri-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-brand"><span class="logo"><img src="images/logo.png" alt="MQ Thai logo" /></span>MQ Thai Society</div><p style="color:#C4C6D6; font-size:0.92rem">A cultural home for Thai students at Macquarie University.</p></div>
+      <div><h4>Explore</h4><ul class="footer-list"><li><a href="about.html">About us</a></li><li><a href="events.html">Events & calendar</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="tsa.html">TSA network</a></li></ul></div>
+      <div><h4>Get involved</h4><ul class="footer-list"><li><a href="membership.html">Become a member</a></li><li><a href="sponsors.html">Sponsor us</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Contact</h4><ul class="footer-list"><li>Macquarie University, NSW 2109</li><li><a href="mailto:mqthaistudent@gmail.com">mqthaistudent@gmail.com</a></li><li>@mqthaisociety on Instagram</li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MQ Thai Society · Student-run, student-made.</span>
+      <span>Endorsed by the Royal Thai Consulate-General, Sydney</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/main.js"></script>
+</body>
+</html>

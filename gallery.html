@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gallery · MQ Thai Society</title>
+<meta name="description" content="Photos from past MQ Thai Society events — Welcome Night, Cultural Festival, Thai Thursday and more." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-brand">
+      <span class="logo"><img src="images/logo.png" alt="MQ Thai logo" /></span>
+      <span class="brand-text">MQ Thai Society<small>Macquarie University</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html" data-nav="index.html">Home</a>
+      <a href="about.html" data-nav="about.html">About</a>
+      <a href="events.html" data-nav="events.html">Events</a>
+      <a href="membership.html" data-nav="membership.html">Membership</a>
+      <a href="gallery.html" data-nav="gallery.html">Gallery</a>
+      <a href="sponsors.html" data-nav="sponsors.html">Sponsors</a>
+      <a href="tsa.html" data-nav="tsa.html">TSA Network</a>
+      <a href="contact.html" data-nav="contact.html">Contact</a>
+      <a href="membership.html" class="nav-cta">Join Now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Gallery</span>
+    <h1 class="mt-1">Moments from our events.</h1>
+    <p>A look back at what we've got up to this year. Tag us <strong>@mqthaisociety</strong> on Instagram to feature your photos here.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+
+    <!-- Filter chips -->
+    <div class="filter-bar" role="tablist" aria-label="Gallery categories">
+      <button class="filter-chip active" data-filter-chip="all">All</button>
+      <button class="filter-chip" data-filter-chip="welcome">Welcome Night</button>
+      <button class="filter-chip" data-filter-chip="cultfest">Cultural Festival</button>
+      <button class="filter-chip" data-filter-chip="tt">Thai Thursday</button>
+      <button class="filter-chip" data-filter-chip="loy">Loy Krathong</button>
+      <button class="filter-chip" data-filter-chip="collab">Collabs</button>
+    </div>
+
+    <!-- Gallery grid — 16 placeholder tiles with varied gradients -->
+    <div class="gallery-grid">
+      <div class="gallery-tile wide" data-gallery-cat="welcome" data-lb-open="Welcome Night 2025 — full house!" style="background:linear-gradient(135deg,#A51931,#2D2A4A)"><span class="caption">Welcome Night 2025</span></div>
+      <div class="gallery-tile" data-gallery-cat="cultfest" data-lb-open="Cultural Festival 2025 — traditional dance" style="background:linear-gradient(135deg,#2D2A4A,#D4A84B)"><span class="caption">Traditional dance</span></div>
+      <div class="gallery-tile" data-gallery-cat="cultfest" data-lb-open="Cultural Festival 2025 — food stalls" style="background:linear-gradient(135deg,#D4A84B,#A51931)"><span class="caption">Food stalls</span></div>
+
+      <div class="gallery-tile tall" data-gallery-cat="loy" data-lb-open="Loy Krathong 2025 — krathongs on the lake" style="background:linear-gradient(180deg,#2D2A4A,#A51931)"><span class="caption">Loy Krathong 2025</span></div>
+      <div class="gallery-tile" data-gallery-cat="tt" data-lb-open="Thai Thursday lunch on Wally's Walk" style="background:linear-gradient(135deg,#C8324A,#3E3B65)"><span class="caption">Thai Thursday</span></div>
+      <div class="gallery-tile" data-gallery-cat="tt" data-lb-open="Pad kra pao & friends" style="background:linear-gradient(135deg,#3E3B65,#D4A84B)"><span class="caption">Pad kra pao</span></div>
+      <div class="gallery-tile" data-gallery-cat="welcome" data-lb-open="Welcome Night — committee intro" style="background:linear-gradient(135deg,#A51931,#D4A84B)"><span class="caption">Committee intro</span></div>
+
+      <div class="gallery-tile" data-gallery-cat="cultfest" data-lb-open="Muay Thai demo at Cultural Festival" style="background:linear-gradient(135deg,#A51931,#3E3B65)"><span class="caption">Muay Thai demo</span></div>
+      <div class="gallery-tile wide" data-gallery-cat="collab" data-lb-open="TSA NSW inter-uni mixer at UNSW" style="background:linear-gradient(135deg,#2D2A4A,#C8324A)"><span class="caption">TSA inter-uni mixer</span></div>
+      <div class="gallery-tile" data-gallery-cat="collab" data-lb-open="Joint event with USYD Thai Society" style="background:linear-gradient(135deg,#D4A84B,#2D2A4A)"><span class="caption">USYD collab</span></div>
+
+      <div class="gallery-tile" data-gallery-cat="tt" data-lb-open="Thai Thursday — mango sticky rice" style="background:linear-gradient(135deg,#D4A84B,#C8324A)"><span class="caption">Mango sticky rice</span></div>
+      <div class="gallery-tile" data-gallery-cat="loy" data-lb-open="Loy Krathong — making krathongs" style="background:linear-gradient(135deg,#3E3B65,#A51931)"><span class="caption">Making krathongs</span></div>
+      <div class="gallery-tile" data-gallery-cat="welcome" data-lb-open="Welcome Night — icebreaker games" style="background:linear-gradient(135deg,#A51931,#2D2A4A)"><span class="caption">Icebreakers</span></div>
+      <div class="gallery-tile" data-gallery-cat="cultfest" data-lb-open="Fashion show — traditional Thai costume" style="background:linear-gradient(135deg,#C8324A,#D4A84B)"><span class="caption">Fashion show</span></div>
+
+      <div class="gallery-tile" data-gallery-cat="collab" data-lb-open="TSA Sydney sports day" style="background:linear-gradient(135deg,#2D2A4A,#A51931)"><span class="caption">Sports day</span></div>
+      <div class="gallery-tile" data-gallery-cat="tt" data-lb-open="The committee crew" style="background:linear-gradient(135deg,#3E3B65,#C8324A)"><span class="caption">The crew</span></div>
+    </div>
+
+    <!-- Add tiles with data-lb-open so clicking opens lightbox -->
+    <div class="center mt-4">
+      <a href="https://instagram.com/mqthaisociety" target="_blank" rel="noopener" class="btn btn-primary">See more on Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- Bind click handlers via main.js lightbox. Make every tile open lightbox. -->
+<script>
+  // wire up all tiles to open the lightbox
+  document.querySelectorAll('.gallery-tile').forEach(el => el.setAttribute('data-lb-open', el.dataset.lbOpen || ''));
+</script>
+
+<!-- Lightbox -->
+<div class="lb-backdrop" id="lightbox">
+  <div class="lb-content">
+    <button class="close" data-lb-close aria-label="Close">✕</button>
+    <span data-lb-caption>Image</span>
+  </div>
+</div>
+
+</main>
+
+<div class="tri-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-brand"><span class="logo"><img src="images/logo.png" alt="MQ Thai logo" /></span>MQ Thai Society</div><p style="color:#C4C6D6; font-size:0.92rem">A cultural home for Thai students at Macquarie University.</p></div>
+      <div><h4>Explore</h4><ul class="footer-list"><li><a href="about.html">About us</a></li><li><a href="events.html">Events & calendar</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="tsa.html">TSA network</a></li></ul></div>
+      <div><h4>Get involved</h4><ul class="footer-list"><li><a href="membership.html">Become a member</a></li><li><a href="sponsors.html">Sponsor us</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Contact</h4><ul class="footer-list"><li>Macquarie University, NSW 2109</li><li><a href="mailto:mqthaistudent@gmail.com">mqthaistudent@gmail.com</a></li><li>@mqthaisociety on Instagram</li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MQ Thai Society · Student-run, student-made.</span>
+      <span>Endorsed by the Royal Thai Consulate-General, Sydney</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/main.js"></script>
+</body>
+</html>
